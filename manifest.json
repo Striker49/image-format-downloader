@@ -1,0 +1,15 @@
+{
+  "name": "Image Format Downloader",
+  "description": "Downloads images in a specific format.",
+  "version": "1.0",
+  "permissions": ["contextMenus", "downloads", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": ["<all_urls>"],
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "hello.html",
+    "default_icon": "icon2.png"
+  }
+}
