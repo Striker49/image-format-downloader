@@ -24,7 +24,18 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 async function convertImage(url, format) {
     const response = await fetch(url, {mode: "cors"});
     const blob = await response.blob();
-    const filename = parseFilename(url);
+    console.log("Pasring filename...");
+
+    let filename = parseFilename(url);
+
+    filename = filename.split('/')[0].split('?')[0];
+
+    filename = filename.replace(/\.[^.]+$/,'');
+
+    if (!filename.includes('.'))
+        filename = "image"
+
+    console.log("filename: ", filename);
     
     const img = createImageBitmap(blob);
     
